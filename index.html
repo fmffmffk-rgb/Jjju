@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>SHOP 32</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#050505;
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+padding:20px;
+font-size:30px;
+color:#0ff;
+text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff;
+border-bottom:2px solid #0ff;
+}
+
+button{
+background:#111;
+color:#0ff;
+border:1px solid #0ff;
+padding:10px 20px;
+margin:10px;
+cursor:pointer;
+box-shadow:0 0 10px #0ff;
+}
+
+input{
+padding:10px;
+margin:5px;
+background:#111;
+border:1px solid #0ff;
+color:white;
+}
+
+#products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:#111;
+margin:15px;
+padding:15px;
+width:200px;
+border:1px solid #0ff;
+box-shadow:0 0 10px #0ff;
+}
+
+img{
+width:100%;
+}
+
+#adminPanel{
+display:none;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>SHOP 32</header>
+
+<button onclick="showLogin()">دخول الأدمن</button>
+
+<div id="login" style="display:none">
+<h3>تسجيل دخول الأدمن</h3>
+<input id="username" placeholder="اسم المستخدم">
+<input id="password" type="password" placeholder="كلمة المرور">
+<br>
+<button onclick="login()">دخول</button>
+</div>
+
+<div id="adminPanel">
+
+<h2>لوحة التحكم</h2>
+
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" placeholder="السعر">
+<input id="pimg" placeholder="رابط صورة المنتج">
+
+<br>
+
+<button onclick="addProduct()">نشر المنتج</button>
+
+</div>
+
+<h2>المنتجات</h2>
+
+<div id="products"></div>
+
+<script>
+
+function showLogin(){
+document.getElementById("login").style.display="block";
+}
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="SHOP 32" && pass==="0662090867"){
+
+document.getElementById("adminPanel").style.display="block";
+alert("تم تسجيل الدخول");
+
+}else{
+
+alert("بيانات خاطئة");
+
+}
+
+}
+
+function addProduct(){
+
+let name=document.getElementById("pname").value;
+let price=document.getElementById("pprice").value;
+let img=document.getElementById("pimg").value;
+
+let card=`
+<div class="card">
+<img src="${img}">
+<h3>${name}</h3>
+<p>${price} دج</p>
+</div>
+`;
+
+document.getElementById("products").innerHTML+=card;
+
+}
+
+</script>
+
+</body>
+</html>
